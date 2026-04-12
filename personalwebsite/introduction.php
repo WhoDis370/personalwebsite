@@ -1,22 +1,117 @@
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
-integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+<?php
+$capabilities = ["Coding", "Web Development", "Problem Solving", "Creativity"];
+$hobbies = ["Video Games", "Exploring New Technologies", "Spending Time with Family"];
 
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" 
-integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" 
-crossorigin="anonymous" referrerpolicy="no-referrer" />
+$mainTitle = "Home";
+$eyebrow = "Computer Science Student";
+$title = ["Growing digital ", "experiences", " with ", "purpose and soul."];
+$description = "I love to code and design software that brings joy to others. Living in Pampanga, I'm currently a second-year computer science student at the Angeles University Foundation.";
+$actions = ["Reach out to me", "Learn more about me"];
+$feature = ["software is more than", " coding ", "It's the art of crafting", " experiences ", "that resonate."];
+$text = ["Living in Pampanga, I'm a second-year computer science student at the Angeles University Foundation.", "I aspire to create engaging and immersive experiences that bring joy to others."];
+$meta = ["Capabilities", "Hobbies"];
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title><?= htmlspecialchars($mainTitle) ?></title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
 <div class="container">
 
-<?php
-    $welcome = "Welcome to my website!";
-    $aboutme = "About Me";
-    $contact = "Contact Me!";
-?>
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="hero-content fade-in-up">
+      
+      <p class="hero-eyebrow">
+        <span class="line"></span>
+        <?php echo htmlspecialchars($eyebrow); ?>
+      </p>
 
-<?php
-    echo "<h3 class='text-center' style='font-size: 72px; margin: 20px 0;'>" . $welcome . "</h3>";
-    echo "<a href='aboutme.php' class='btn btn-primary d-block mx-auto' style='width: 150px; margin-top: 20px;'>" . $aboutme . "</a>";
-    echo "<a href='contactme.php' class='btn btn-primary d-block mx-auto' style='width: 150px; margin-top: 20px;'>" . $contact . "</a>";
-?>
+      <h1 class="hero-title">
+        <?php echo htmlspecialchars($title[0]); ?><br>
+        <span class="italic text-muted"><?php echo htmlspecialchars($title[1]); ?></span> <?php echo htmlspecialchars($title[2]); ?><br>
+        <?php echo htmlspecialchars($title[3]); ?>
+      </h1>
+
+      <p class="hero-description">
+        <?php echo htmlspecialchars($description); ?>
+      </p>
+
+      <div class="hero-actions fade-in-up delay-200">
+        <a href="contactme.php" class="btn-primary">
+          <?php echo htmlspecialchars($actions[0]); ?>
+        </a>
+
+        <a href="aboutme.php" class="btn-link">
+          <?php echo htmlspecialchars($actions[1]); ?>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ABOUT / FEATURE SECTION -->
+  <section class="feature fade-in-up delay-300">
+
+    <div class="feature-grid">
+
+      <!-- Image -->
+      <div class="feature-image group">
+        <img src="images/abstract.jpg" alt="Abstract pic">
+        <div class="feature-border"></div>
+      </div>
+
+      <!-- Content -->
+      <div class="feature-content">
+
+        <h2 class="feature-title">
+          <?php echo htmlspecialchars($feature[0]); ?><span class="italic"><?php echo htmlspecialchars($feature[1]); ?></span>. 
+          <?php echo htmlspecialchars($feature[2]); ?> <span class="italic text-primary"><?php echo htmlspecialchars($feature[3]); ?></span> <?php echo htmlspecialchars($feature[4]); ?>
+        </h2>
+
+        <div class="feature-text">
+          <p>
+            <?php echo htmlspecialchars($text[0]); ?>
+          </p>
+          <p>
+            <?php echo htmlspecialchars($text[1]); ?>
+          </p>
+        </div>
+
+        <div class="feature-meta">
+
+          <div>
+            <h3><?= htmlspecialchars($meta[0]) ?></h3>
+            <ul>
+              <?php foreach ($capabilities as $item): ?>
+                <li><?= htmlspecialchars($item) ?></li>
+              <?php endforeach; ?>
+            </ul>
+          </div>
+
+          <div>
+            <h3><?= htmlspecialchars($meta[1]) ?></h3>
+            <ul>
+              <?php foreach ($hobbies as $hobby): ?>
+                <li><?= htmlspecialchars($hobby) ?></li>
+              <?php endforeach; ?>
+            </ul>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
 
 </div>
+
+</body>
+</html>
