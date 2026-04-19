@@ -7,7 +7,7 @@ $eyebrow = "Computer Science Student";
 $title = ["Growing digital ", "experiences", " with ", "purpose and soul."];
 $description = "I love to code and design software that brings joy to others. Living in Pampanga, I'm currently a second-year computer science student at the Angeles University Foundation.";
 $actions = ["Reach out to me", "Learn more about me"];
-$feature = ["software is more than", " coding ", "It's the art of crafting", " experiences ", "that resonate."];
+$feature = ["Software is more than", " coding ", "It's the art of crafting", " experiences ", "that resonate."];
 $text = ["Living in Pampanga, I'm a second-year computer science student at the Angeles University Foundation.", "I aspire to create engaging and immersive experiences that bring joy to others."];
 $meta = ["Capabilities", "Hobbies"];
 ?>
@@ -23,7 +23,6 @@ $meta = ["Capabilities", "Hobbies"];
 
 <div class="container">
 
-  <!-- HERO SECTION -->
   <section class="hero">
     <div class="hero-content fade-in-up">
       
@@ -55,18 +54,15 @@ $meta = ["Capabilities", "Hobbies"];
     </div>
   </section>
 
-  <!-- ABOUT / FEATURE SECTION -->
   <section class="feature fade-in-up delay-300">
 
     <div class="feature-grid">
 
-      <!-- Image -->
       <div class="feature-image group">
         <img src="images/abstract.jpg" alt="Abstract pic">
         <div class="feature-border"></div>
       </div>
 
-      <!-- Content -->
       <div class="feature-content">
 
         <h2 class="feature-title">

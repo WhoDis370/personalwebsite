@@ -31,7 +31,6 @@ $contactCTA = "Let's get in touch →";
 <div class="container">
   <div class="about-grid">
 
-    <!-- Left Column -->
     <div class="about-image fade-in-up">
       <div class="sticky-wrapper">
         <div class="image-card">
@@ -41,7 +40,6 @@ $contactCTA = "Let's get in touch →";
       </div>
     </div>
 
-    <!-- Right Column -->
     <div class="about-content fade-in-up delay-100">
 
       <h1 class="about-title">
@@ -90,7 +88,6 @@ $contactCTA = "Let's get in touch →";
         <?php endforeach; ?>
       </div>
 
-      <!-- CTA -->
       <div class="cta fade-in-up delay-200">
         <a href="contactme.php" class="cta-link">
             <?= htmlspecialchars($contactCTA) ?>
