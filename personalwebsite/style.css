@@ -1,17 +1,12 @@
-/* Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap");
 
-/* =========================
-   ROOT VARIABLES
-========================= */
 :root {
-  --button-outline: rgba(0,0,0, .10);
-  --badge-outline: rgba(0,0,0, .05);
+  --button-outline: rgba(0, 0, 0, 0.1);
+  --badge-outline: rgba(0, 0, 0, 0.05);
   --opaque-button-border-intensity: -8;
-  --elevate-1: rgba(0,0,0, .03);
-  --elevate-2: rgba(0,0,0, .08);
+  --elevate-1: rgba(0, 0, 0, 0.03);
+  --elevate-2: rgba(0, 0, 0, 0.08);
 
-  /* Colors */
   --background: 40 30% 96%;
   --foreground: 20 15% 15%;
   --border: 40 15% 85%;
@@ -42,18 +37,13 @@
   --input: 40 15% 85%;
   --ring: 20 60% 45%;
 
-  /* Fonts */
-  --font-sans: 'DM Sans', sans-serif;
-  --font-serif: 'Playfair Display', serif;
+  --font-sans: "DM Sans", sans-serif;
+  --font-serif: "Playfair Display", serif;
   --font-mono: Menlo, monospace;
 
-  /* Radius */
   --radius: 0.25rem;
 }
 
-/* =========================
-   DARK MODE
-========================= */
 .dark {
   --background: 20 15% 12%;
   --foreground: 40 20% 90%;
@@ -86,9 +76,6 @@
   --ring: 20 60% 50%;
 }
 
-/* =========================
-   GLOBAL STYLES
-========================= */
 * {
   border-color: hsl(var(--border));
   box-sizing: border-box;
@@ -102,23 +89,21 @@ body {
   margin: 0;
 }
 
-/* Text selection */
 ::selection {
   background-color: hsl(var(--primary) / 0.2);
 }
 
-/* Headings */
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: var(--font-serif);
   letter-spacing: -0.02em;
   color: hsl(var(--foreground));
 }
 
-/* =========================
-   COMPONENT UTILITIES
-========================= */
-
-/* Card Example */
 .card {
   background-color: hsl(var(--card));
   color: hsl(var(--card-foreground));
@@ -127,35 +112,40 @@ h1, h2, h3, h4, h5, h6 {
   padding: 1rem;
 }
 
-/* Button Example */
 .button {
   background-color: hsl(var(--primary));
   color: hsl(var(--primary-foreground));
-  border: 1px solid rgba(0,0,0,0.1);
+  border: 1px solid rgba(0, 0, 0, 0.1);
   padding: 0.5rem 1rem;
   border-radius: var(--radius);
   cursor: pointer;
 }
 
-/* Muted text */
 .text-muted {
   color: hsl(var(--muted-foreground));
 }
 
-/* =========================
-   ANIMATIONS
-========================= */
 .fade-in-up {
   animation: fadeInUp 0.8s ease-out forwards;
   opacity: 0;
   transform: translateY(20px);
 }
 
-.delay-100 { animation-delay: 100ms; }
-.delay-200 { animation-delay: 200ms; }
-.delay-300 { animation-delay: 300ms; }
-.delay-400 { animation-delay: 400ms; }
-.delay-500 { animation-delay: 500ms; }
+.delay-100 {
+  animation-delay: 100ms;
+}
+.delay-200 {
+  animation-delay: 200ms;
+}
+.delay-300 {
+  animation-delay: 300ms;
+}
+.delay-400 {
+  animation-delay: 400ms;
+}
+.delay-500 {
+  animation-delay: 500ms;
+}
 
 @keyframes fadeInUp {
   to {
@@ -163,9 +153,7 @@ h1, h2, h3, h4, h5, h6 {
     transform: translateY(0);
   }
 }
-/* =========================
-   LAYOUT
-========================= */
+
 .container {
   max-width: 1200px;
   margin: 0 auto;
@@ -185,9 +173,6 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
-/* =========================
-   IMAGE SECTION
-========================= */
 .sticky-wrapper {
   position: sticky;
   top: 8rem;
@@ -198,7 +183,7 @@ h1, h2, h3, h4, h5, h6 {
   background: hsl(var(--muted));
   border-radius: 1rem;
   overflow: hidden;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
 }
 
 .image-card img {
@@ -219,9 +204,6 @@ h1, h2, h3, h4, h5, h6 {
   z-index: -1;
 }
 
-/* =========================
-   TEXT CONTENT
-========================= */
 .about-title {
   font-size: 2.5rem;
   line-height: 1.2;
@@ -243,7 +225,6 @@ h1, h2, h3, h4, h5, h6 {
   color: hsl(var(--foreground) / 0.8);
 }
 
-/* Quote */
 .quote {
   border-left: 3px solid hsl(var(--primary));
   padding-left: 1.5rem;
@@ -252,9 +233,6 @@ h1, h2, h3, h4, h5, h6 {
   margin: 3rem 0;
 }
 
-/* =========================
-   EXPERIENCE
-========================= */
 .education {
   margin-top: 4rem;
   padding-top: 4rem;
@@ -300,9 +278,6 @@ h1, h2, h3, h4, h5, h6 {
   color: hsl(var(--muted-foreground) / 0.6);
 }
 
-/* =========================
-   CTA
-========================= */
 .cta {
   margin-top: 4rem;
 }
@@ -328,9 +303,6 @@ h1, h2, h3, h4, h5, h6 {
   color: hsl(var(--primary));
 }
 
-/* =========================
-   HERO SECTION
-========================= */
 .hero {
   min-height: 70vh;
   display: flex;
@@ -384,9 +356,6 @@ h1, h2, h3, h4, h5, h6 {
   gap: 1.5rem;
 }
 
-/* =========================
-   BUTTONS
-========================= */
 .btn-primary {
   background: hsl(var(--primary));
   color: hsl(var(--primary-foreground));
@@ -407,7 +376,7 @@ h1, h2, h3, h4, h5, h6 {
   color: hsl(var(--foreground));
   border-bottom: 1px solid hsl(var(--foreground) / 0.3);
   text-decoration: none;
-  padding-bottom: 2px;
+  padding: 0.75rem 1.5rem;
   transition: all 0.3s;
 }
 
@@ -416,9 +385,6 @@ h1, h2, h3, h4, h5, h6 {
   border-color: hsl(var(--primary));
 }
 
-/* =========================
-   FEATURE SECTION
-========================= */
 .feature {
   padding: 6rem 0;
 }
@@ -436,7 +402,6 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
-/* Image */
 .feature-image {
   position: relative;
   aspect-ratio: 4 / 5;
@@ -464,7 +429,6 @@ h1, h2, h3, h4, h5, h6 {
   pointer-events: none;
 }
 
-/* Content */
 .feature-title {
   font-size: 2rem;
   margin-bottom: 2rem;
@@ -484,7 +448,6 @@ h1, h2, h3, h4, h5, h6 {
   line-height: 1.6;
 }
 
-/* Meta */
 .feature-meta {
   margin-top: 3rem;
   padding-top: 2rem;
@@ -510,13 +473,10 @@ h1, h2, h3, h4, h5, h6 {
   margin-bottom: 0.5rem;
 }
 
-/* Utility */
 .text-muted {
   color: hsl(var(--muted-foreground));
 }
-/* =========================
-   CONTACT LAYOUT
-========================= */
+
 .contact-grid {
   display: grid;
   gap: 3rem;
@@ -529,9 +489,6 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
-/* =========================
-   LEFT SIDE
-========================= */
 .contact-title {
   font-size: 3rem;
   margin-bottom: 1.5rem;
@@ -576,9 +533,6 @@ h1, h2, h3, h4, h5, h6 {
   gap: 1rem;
 }
 
-/* =========================
-   FORM
-========================= */
 .contact-form-wrapper {
   background: hsl(var(--card));
   padding: 2rem;
@@ -615,7 +569,6 @@ h1, h2, h3, h4, h5, h6 {
   border-color: hsl(var(--primary));
 }
 
-/* Button */
 .btn-submit {
   width: 100%;
   background: hsl(var(--foreground));
@@ -632,9 +585,6 @@ h1, h2, h3, h4, h5, h6 {
   background: hsl(var(--primary));
 }
 
-/* =========================
-   FEEDBACK
-========================= */
 .error {
   color: hsl(var(--destructive));
   font-size: 0.8rem;
@@ -648,7 +598,6 @@ h1, h2, h3, h4, h5, h6 {
   border-radius: 0.5rem;
 }
 
-/* CAPTCHA */
 .captcha-box {
   margin: 0.5rem 0;
 }
@@ -663,7 +612,6 @@ h1, h2, h3, h4, h5, h6 {
   border-radius: 0.5rem;
 }
 
-/* STATUS */
 .form-error {
   margin-bottom: 1rem;
   padding: 1rem;
@@ -680,9 +628,6 @@ h1, h2, h3, h4, h5, h6 {
   border-radius: 0.5rem;
 }
 
-/* =========================
-   ADMIN HEADER
-========================= */
 .admin-header {
   display: flex;
   justify-content: space-between;
@@ -704,9 +649,6 @@ h1, h2, h3, h4, h5, h6 {
   font-size: 0.9rem;
 }
 
-/* =========================
-   TABLE
-========================= */
 .table-wrapper {
   overflow-x: auto;
   background: hsl(var(--card));
@@ -738,14 +680,12 @@ h1, h2, h3, h4, h5, h6 {
   background: hsl(var(--muted) / 0.3);
 }
 
-/* Message column */
 .message-cell {
   max-width: 300px;
   word-break: break-word;
   color: hsl(var(--foreground) / 0.8);
 }
 
-/* Email */
 .email-link {
   color: hsl(var(--muted-foreground));
   text-decoration: none;
@@ -755,7 +695,6 @@ h1, h2, h3, h4, h5, h6 {
   color: hsl(var(--primary));
 }
 
-/* Delete button */
 .delete-btn {
   color: hsl(var(--destructive));
   text-decoration: none;
@@ -766,13 +705,47 @@ h1, h2, h3, h4, h5, h6 {
   opacity: 0.7;
 }
 
-/* =========================
-   EMPTY STATE
-========================= */
 .empty-state {
   text-align: center;
   padding: 3rem;
   background: hsl(var(--card));
   border: 1px solid hsl(var(--border));
   border-radius: 1rem;
+}
+
+.form-remember {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.form-remember label {
+  font-size: 0.9rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.admin-unauthenticated {
+  text-align: center;
+  padding: 3rem;
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  border-radius: 1rem;
+}
+
+.btn-secondary {
+  background: hsl(var(--secondary));
+  color: hsl(var(--secondary-foreground));
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius);
+  text-decoration: none;
+  transition: all 0.3s;
+}
+
+.logout-btn {
+  background: hsl(var(--destructive));
+  color: hsl(var(--destructive-foreground));
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius);
+  text-decoration: none;
+  transition: all 0.3s;
 }

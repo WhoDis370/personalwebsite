@@ -2,9 +2,6 @@
 session_start();
 include "db_conn.php";
 
-/* =========================
-   GENERATE CAPTCHA
-========================= */
 function generateCaptcha() {
   return substr(str_shuffle('ABCDEFGHJKLMNPQRSTUVWXYZ23456789'), 0, 6);
 }
@@ -13,14 +10,11 @@ if (!isset($_SESSION['captcha_code'])) {
   $_SESSION['captcha_code'] = generateCaptcha();
 }
 
-/* =========================
-   INIT
-========================= */
 $name = '';
-$email = '';
+$contact_email = '';
 $message = '';
 $statusMessage = '';
-$statusType = ''; // success | error
+$statusType = '';
 $errors = [];
 
 $mainTitle = "Contact Me";
@@ -33,23 +27,19 @@ $details = [
 ];
 $labels = ["Name", "Email", "Message", "Enter CAPTCHA", "Send Message"];
 
-/* =========================
-   FORM SUBMISSION
-========================= */
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
   $name = trim($_POST['name'] ?? '');
-  $email = trim($_POST['email'] ?? '');
+  $contact_email = trim($_POST['contact_email'] ?? '');
   $message = trim($_POST['message'] ?? '');
   $captchaInput = trim($_POST['captcha'] ?? '');
 
-  /* VALIDATION */
   if ($name === '') {
     $errors['name'] = "Name is required";
   }
 
-  if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    $errors['email'] = "Invalid email";
+  if (!filter_var($contact_email, FILTER_VALIDATE_EMAIL)) {
+    $errors['contact_email'] = "Invalid email";
   }
 
   if ($message === '') {
@@ -60,20 +50,19 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $errors['captcha'] = "Incorrect CAPTCHA";
   }
 
-  /* INSERT IF VALID */
   if (empty($errors)) {
 
-    $stmt = mysqli_prepare($conn, "INSERT INTO contacters (name, email, message) VALUES (?, ?, ?)");
+    $stmt = mysqli_prepare($conn, "INSERT INTO contacters (name, contact_email, message) VALUES (?, ?, ?)");
 
     if ($stmt) {
-      mysqli_stmt_bind_param($stmt, "sss", $name, $email, $message);
+      mysqli_stmt_bind_param($stmt, "sss", $name, $contact_email, $message);
 
       if (mysqli_stmt_execute($stmt)) {
         $statusMessage = "Message sent successfully!";
         $statusType = "success";
 
         // Reset fields
-        $name = $email = $message = '';
+        $name = $contact_email = $message = '';
       } else {
         $statusMessage = "Database error. Please try again.";
         $statusType = "error";
@@ -85,13 +74,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
       $statusType = "error";
     }
 
-    // Always regenerate captcha after submit
     $_SESSION['captcha_code'] = generateCaptcha();
   } else {
     $statusMessage = "Please fix the errors below.";
     $statusType = "error";
 
-    // regenerate captcha on failure too
     $_SESSION['captcha_code'] = generateCaptcha();
   }
 }
@@ -110,7 +97,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
   <div class="contact-grid">
 
-    <!-- LEFT COLUMN -->
     <div class="contact-info fade-in-up">
       <h1 class="contact-title">
         <?= htmlspecialchars($title[0]) ?> <br>
@@ -145,10 +131,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
       </div>
     </div>
 
-<!-- RIGHT -->
     <div class="contact-form-wrapper fade-in-up delay-100">
 
-      <!-- STATUS -->
       <?php if ($statusMessage): ?>
         <div class="<?= $statusType === 'success' ? 'form-success' : 'form-error' ?>">
           <?= htmlspecialchars($statusMessage) ?>
@@ -157,7 +141,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
       <form method="POST" class="contact-form">
 
-        <!-- NAME -->
         <div class="form-group">
           <label><?= htmlspecialchars($labels[0]) ?></label>
           <input type="text" name="name" value="<?= htmlspecialchars($name) ?>">
@@ -166,16 +149,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
           <?php endif; ?>
         </div>
 
-        <!-- EMAIL -->
         <div class="form-group">
           <label><?= htmlspecialchars($labels[1]) ?></label>
-          <input type="email" name="email" value="<?= htmlspecialchars($email) ?>">
-          <?php if (isset($errors['email'])): ?>
-            <p class="error"><?= $errors['email'] ?></p>
+          <input type="email" name="contact_email" value="<?= htmlspecialchars($contact_email) ?>">
+          <?php if (isset($errors['contact_email'])): ?>
+            <p class="error"><?= $errors['contact_email'] ?></p>
           <?php endif; ?>
         </div>
 
-        <!-- MESSAGE -->
         <div class="form-group">
           <label><?= htmlspecialchars($labels[2]) ?></label>
           <textarea name="message" rows="4"><?= htmlspecialchars($message) ?></textarea>
@@ -184,7 +165,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
           <?php endif; ?>
         </div>
 
-        <!-- CAPTCHA -->
         <div class="form-group">
           <label><?= htmlspecialchars($labels[3]) ?></label>
 

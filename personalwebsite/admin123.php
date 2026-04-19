@@ -1,4 +1,5 @@
 <?php
+session_start();
 include "db_conn.php";
 
 /* =========================
@@ -14,7 +15,7 @@ if (isset($_GET['delete'])) {
         mysqli_stmt_close($stmt);
     }
 
-    header("Location: admin.php");
+    header("Location: admin123.php");
     exit();
 }
 
@@ -46,6 +47,7 @@ $tableHeaders = ["ID", "Name", "Email", "Message", "Priority", "Delete"];
 </head>
 <body>
 
+<?php if (isset($_SESSION['admin_email'])): ?>
 <div class="container fade-in-up">
 
   <!-- HEADER -->
@@ -67,7 +69,7 @@ $tableHeaders = ["ID", "Name", "Email", "Message", "Priority", "Delete"];
       <p><?= htmlspecialchars($emptyState[1]) ?></p>
     </div>
   <?php else: ?>
-
+  
     <div class="table-wrapper">
       <table class="admin-table">
 
@@ -90,8 +92,8 @@ $tableHeaders = ["ID", "Name", "Email", "Message", "Priority", "Delete"];
               <td><?= htmlspecialchars($row['name']) ?></td>
 
               <td>
-                <a href="mailto:<?= htmlspecialchars($row['email']) ?>" class="email-link">
-                  <?= htmlspecialchars($row['email']) ?>
+                <a href="mailto:<?= htmlspecialchars($row['contact_email']) ?>" class="email-link">
+                  <?= htmlspecialchars($row['contact_email']) ?>
                 </a>
               </td>
 
@@ -105,7 +107,7 @@ $tableHeaders = ["ID", "Name", "Email", "Message", "Priority", "Delete"];
 
               <td>
                 <a 
-                  href="admin.php?delete=<?= $row['id'] ?>" 
+                  href="admin123.php?delete=<?= $row['id'] ?>" 
                   class="delete-btn"
                   onclick="return confirm('Delete this message?')"
                 >
@@ -115,13 +117,19 @@ $tableHeaders = ["ID", "Name", "Email", "Message", "Priority", "Delete"];
             </tr>
           <?php endforeach; ?>
         </tbody>
-
+        
       </table>
+      <a href="logout.php" class="btn-secondary logout-btn">Logout</a>
     </div>
-
   <?php endif; ?>
-
 </div>
+<?php else: ?>
 
+  <div class="admin-unauthenticated">
+    <h2>Unauthorized</h2>
+    <p>You must be logged in to view this page.</p>
+    <a href="login.php" class="btn-primary">Go to Login</a>
+  </div>
+<?php endif; ?>
 </body>
 </html>
